@@ -44,9 +44,12 @@ export default function Workshop() {
               const late = deliveryInfo(j, now).tone === 'late';
               const moves = allowedMoves(j, actor).filter(m => m !== 'İptal');
               return <article key={j.id} className={'board-card ' + frameClass(j, now)}>
-                {isUrgent(j) && <span className="urgent-ribbon"><Icon name="flame" size={11} />Acil</span>}
                 <Link href={detailHref('/is-emirleri/detay', j.id)} className="board-link">
-                  <div className="row-between"><span className="mono small strong">{j.no}</span>{j.status === 'Parça bekliyor' ? <span className="tag orange">Parça bekliyor</span> : null}</div>
+                  <div className="board-card-heading">
+                    <span className="mono small strong">{j.no}</span>
+                    {j.status === 'Parça bekliyor' && <span className="tag orange">Parça bekliyor</span>}
+                    {isUrgent(j) && <span className="urgent-badge"><Icon name="flame" size={11} />Acil</span>}
+                  </div>
                   {v && <div className="board-art"><CarImage vehicle={v} /></div>}
                   {v && <div className="board-vehicle"><Plate value={v.plate} size="sm" /><span>{v.brand} {v.model}</span></div>}
                   <p className="board-complaint">{j.intake.complaint}</p>

@@ -601,7 +601,7 @@ a .vehicle-cell { color: var(--ink) }
 .timeline li:last-child { border-bottom: 0 }
 .timeline p { font-size: 12.5px; color: var(--muted) }
 .timeline time { font-size: 12px; color: var(--muted); white-space: nowrap }
-.intake-view { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start }
+.intake-view { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 24px; align-items: start }
 .intake { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px }
 .intake-main, .intake-side { display: grid; gap: 12px; align-content: start }
 .damage-map { width: 100%; max-width: 200px; margin: 0 auto; display: block }
@@ -1056,29 +1056,31 @@ a .vehicle-cell { color: var(--ink) }
 .heb-brand .logo-mark { filter: drop-shadow(0 2px 2px #00000012) }
 .heb-brand-asset img { display: block; width: 100%; height: 100%; object-fit: contain }
 [data-theme="dark"] .heb-brand-asset img { filter: brightness(0) invert(1) }
-.heb-damage { width: 100%; color: var(--ink) }
-.heb-damage-heading { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; align-items: center }
-.heb-damage-heading span { color: var(--muted); font-size: 11px }
-.heb-damage > p { font-size: 11px; color: var(--muted); margin: 6px 0 0; line-height: 1.5 }
-.heb-damage-map { width: 100%; max-width: 270px; display: block; margin: 8px auto 0 }
-.heb-damage-body { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.4 }
-.heb-damage-wheel { fill: #394351 }
-.heb-damage-zone { fill: var(--surface); stroke: #8c99a7; stroke-width: 1.2; transition: fill .15s, stroke .15s }
+.heb-damage { width: 100%; min-width: 0; color: var(--ink) }
+.heb-damage-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: baseline; margin-bottom: 8px; font-size: 13px }
+.heb-damage-heading span { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums }
+.heb-damage-stage { border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(ellipse at center, var(--surface) 20%, var(--surface-2) 80%); overflow: hidden }
+.heb-damage-stage > p { margin: 0; padding: 10px 8px 4px; text-align: center; color: var(--muted); font-size: 11px }
+.heb-damage-map { display: block; width: min(100%, 260px); margin: 0 auto }
+.heb-damage-silhouette { filter: drop-shadow(0 5px 6px #172b4733) }
+.heb-damage-zone { stroke: #6a8095; stroke-width: 1.1; transition: stroke .15s, stroke-width .15s }
 .heb-damage-zone[role="button"] { cursor: pointer }
-.heb-damage-zone[role="button"]:hover, .heb-damage-zone.is-active { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2 }
-.heb-damage-zone:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 4 2 }
-.heb-damage-zone.is-marked { fill: #fde3c7; stroke: #b9460b; stroke-width: 2 }
-.heb-damage-number { font: 600 11px var(--font); fill: var(--muted); pointer-events: none }
-.heb-damage-number.is-marked { fill: #963808; font-size: 13px; font-weight: 800 }
+.heb-damage-zone.is-marked { fill: #f8ca9d; stroke: #9d400f; stroke-width: 1.8 }
+.heb-damage-zone.is-active { stroke: #155eaa; stroke-width: 2.6 }
+.heb-damage-zone:focus-visible { outline: none; stroke: #155eaa; stroke-width: 3; stroke-dasharray: 4 2 }
 .heb-damage-direction { font: 700 10px var(--font); fill: var(--muted); letter-spacing: 1px }
-.heb-damage-details { fill: none; stroke: #8c99a7; stroke-width: 1.4; pointer-events: none }
-.heb-damage-current { text-align: center; font-size: 12px; font-weight: 600; min-height: 22px }
-.heb-damage-legend { display: flex; justify-content: center; gap: 12px; margin-bottom: 10px; font-size: 10px; color: var(--muted) }
-.heb-damage-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px }
-.heb-damage-options button { text-align: left; display: flex; align-items: center; gap: 5px; padding: 7px 5px; min-height: 36px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); font-size: 10.5px; line-height: 1.3; color: var(--ink) }
-.heb-damage-options button span { font-family: var(--mono); color: var(--muted); min-width: 15px; text-align: center }
-.heb-damage-options button.is-marked { border-color: var(--accent); background: var(--accent-soft) }
-.heb-damage-options button:disabled { opacity: 1; cursor: default }
+.heb-damage-details { pointer-events: none }
+.heb-damage-pin circle { fill: #923809; stroke: #fff6eb; stroke-width: 1.4 }
+.heb-damage-pin path { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.heb-damage-current { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-height: 36px; padding: 8px; border-top: 1px solid var(--line); background: var(--surface); text-align: center; font-size: 11px }
+.heb-damage-current span { color: var(--muted) }
+.heb-damage-current i { display: inline-block; width: 8px; height: 8px; margin-inline-end: 3px; border-radius: 50%; background: #b7501a }
+.heb-damage-picker { margin-top: 6px }
+.heb-damage-picker summary { width: fit-content; padding: 8px 0; color: var(--muted); font-size: 12px; cursor: pointer }
+.heb-damage-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px }
+.heb-damage-options button { display: flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); text-align: left; font-size: 11px; line-height: 1.25 }
+.heb-damage-options button span { flex: 0 0 14px; text-align: center }
+.heb-damage-options button[aria-pressed="true"] { border-color: #ba5826; background: var(--warn-bg) }
 .heb-damage-options button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 .heb-calendar-toolbar { gap: 12px; flex-wrap: wrap }
 .heb-calendar .sch-times span { font-size: 12px; font-weight: 600; color: var(--ink); padding-left: 8px; background: var(--surface-2) }

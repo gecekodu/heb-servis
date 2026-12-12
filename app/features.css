@@ -50,8 +50,8 @@
 .board-card.frame-late { background: linear-gradient(var(--bad-bg), var(--surface) 52px) }
 .board-card.frame-urgent:not(.frame-late) { background: linear-gradient(var(--accent-soft), var(--surface) 52px) }
 .board-card.frame-risk:not(.frame-urgent) { background: linear-gradient(var(--warn-bg), var(--surface) 52px) }
-.urgent-ribbon { position: absolute; top: -1px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 3px; border-radius: 0 0 6px 6px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase }
-.frame-late .urgent-ribbon { background: var(--bad); color: #fff }
+.urgent-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 5px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap }
+.frame-late .urgent-badge { background: var(--bad); color: #fff }
 .due { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent }
 .due.late { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line) }
 .due.risk { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line) }
@@ -187,7 +187,6 @@ body:has(.asst-panel) .toasts { bottom: auto; top: calc(72px + env(safe-area-ins
 .frame-urgent { box-shadow: inset 3px 0 0 var(--accent), var(--shadow) !important }
 .frame-urgent.frame-late { box-shadow: inset 3px 0 0 var(--bad), var(--shadow) !important }
 .board-card.frame-late, .board-card.frame-urgent:not(.frame-late), .board-card.frame-risk:not(.frame-urgent) { background: var(--surface) }
-.urgent-ribbon { border-radius: 0 0 4px 4px; letter-spacing: .04em }
 .prio { border-radius: 4px }
 tr.row-late > td { background: none }
 /* Yapay zekâ sayfası: afiş yerine tek satır durum */
@@ -276,7 +275,8 @@ tr.row-late > td { background: none }
 .board-items { display: grid; gap: 10px; padding: 0 10px 10px }
 .board-card { display: flex; flex-direction: column; min-height: 352px }
 .board-link { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0 }
-.board-link > .row-between:first-child { min-height: 22px }
+.board-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 22px }
+.board-card-heading > .mono { margin-inline-end: auto; white-space: nowrap }
 .board-art { height: 92px; flex: 0 0 92px; display: flex; align-items: flex-end; justify-content: center; padding: 4px 10px 0; margin: 0 }
 .board-art .car-img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain }
 .board-vehicle { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap }
